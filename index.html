@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Ahmad Mustafa — Full Stack MERN Developer & UI/UX Designer based in Lahore, Pakistan."/>
+  <title>Ahmad Mustafa | Full Stack MERN Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ld-box">
+      <div class="ld-cube">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="ld-txt">Ahmad Mustafa<span class="ld-dots"></span></p>
+    </div>
+  </div>
+
+  <!-- CURSOR -->
+  <div id="cur-dot"></div>
+  <div id="cur-ring"><span id="cur-label"></span></div>
+
+  <!-- SCROLL LINE -->
+  <div id="scroll-line"></div>
+
+  <!-- ═══════ NAVBAR ═══════ -->
+  <nav id="nav">
+    <div class="nav-wrap">
+      <a href="#home" class="nav-logo">
+        <span class="nl-bracket">&lt;</span>Ahmad<span class="nl-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home"         class="nl active">Home</a></li>
+        <li><a href="#about"        class="nl">About</a></li>
+        <li><a href="#skills"       class="nl">Skills</a></li>
+        <li><a href="#services"     class="nl">Services</a></li>
+        <li><a href="#projects"     class="nl">Projects</a></li>
+        <li><a href="#testimonials" class="nl">Reviews</a></li>
+        <li><a href="#contact"      class="nl">Contact</a></li>
+      </ul>
+      <a href="Ahmad Mustafa CV.pdf" download class="nav-btn mag-btn" data-label="Download">
+        Download CV <i class="fas fa-download"></i>
+      </a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="home" class="hero">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-grid-lines"></div>
+
+    <!-- Ambient blobs -->
+    <div class="blob bl-1"></div>
+    <div class="blob bl-2"></div>
+    <div class="blob bl-3"></div>
+
+    <div class="hero-wrap">
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="h-badge">
+          <span class="h-dot"></span> Available for Projects
+        </div>
+
+        <h1 class="h-title">
+          <span class="ht-line">I'm <strong class="grad">Ahmad</strong></span>
+          <span class="ht-line">Mustafa</span>
+        </h1>
+
+        <div class="h-tw">
+          <span class="tw-pre">I am a&nbsp;</span>
+          <span id="tw-word" class="tw-word"></span>
+          <span class="tw-cur">|</span>
+        </div>
+
+        <p class="h-desc">
+          Turning Complex Logic Into Simple, Powerful Web Solutions.
+          MERN Stack specialist crafting scalable apps with stunning UI.
+        </p>
+
+        <div class="h-btns">
+          <a href="#projects" class="btn-p mag-btn" data-label="Explore">
+            View Projects <i class="fas fa-rocket"></i>
+          </a>
+          <a href="https://www.youtube.com/shorts/dMbRStJYna8" target="_blank" class="btn-g mag-btn" data-label="Play">
+            <span class="play-wrap"><i class="fas fa-play"></i></span>
+            Play Video
+          </a>
+        </div>
+
+        <div class="h-stats">
+          <div class="h-stat">
+            <span class="hs-n" data-to="2">0</span><span class="hs-plus">+</span>
+            <span class="hs-l">Years Exp</span>
+          </div>
+          <div class="hs-sep"></div>
+          <div class="h-stat">
+            <span class="hs-n" data-to="50">0</span><span class="hs-plus">+</span>
+            <span class="hs-l">Projects</span>
+          </div>
+          <div class="hs-sep"></div>
+          <div class="h-stat">
+            <span class="hs-n" data-to="30">0</span><span class="hs-plus">+</span>
+            <span class="hs-l">Clients</span>
+          </div>
+        </div>
+
+        <div class="h-socials">
+          <span>Follow</span>
+          <a href="https://github.com/" target="_blank" class="soc-a"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="soc-a"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://facebook.com/" target="_blank" class="soc-a"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="soc-a"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- RIGHT: 3D Photo -->
+      <div class="hero-right" id="hero3d">
+        <div class="photo-scene">
+          <div class="orb o1"><div class="orb-dot"></div></div>
+          <div class="orb o2"><div class="orb-dot"></div></div>
+          <div class="orb o3"><div class="orb-dot"></div></div>
+
+          <div class="flt-badge fb-r"><i class="fab fa-react" style="color:#61DAFB"></i><span>React</span></div>
+          <div class="flt-badge fb-n"><i class="fab fa-node-js" style="color:#339933"></i><span>Node</span></div>
+          <div class="flt-badge fb-m"><i class="fas fa-database" style="color:#47A248"></i><span>MongoDB</span></div>
+          <div class="flt-badge fb-j"><i class="fab fa-js" style="color:#F7DF1E"></i><span>JS</span></div>
+
+          <div class="photo-ring">
+            <div class="photo-glow"></div>
+            <img src="ahmad.jpg" alt="Ahmad Mustafa" class="hero-photo"/>
+            <div class="photo-badge-role">
+              <i class="fas fa-code"></i> MERN Dev
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="sh-mouse"><div class="sh-wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════ TICKER ═══════ -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span>MERN Stack</span><em>✦</em>
+      <span>React.js</span><em>✦</em>
+      <span>Node.js</span><em>✦</em>
+      <span>MongoDB</span><em>✦</em>
+      <span>UI/UX Design</span><em>✦</em>
+      <span>ERP / POS</span><em>✦</em>
+      <span>Full Stack</span><em>✦</em>
+      <span>Lahore, Pakistan</span><em>✦</em>
+      <span>Express.js</span><em>✦</em>
+      <span>Tailwind CSS</span><em>✦</em>
+    </div>
+  </div>
+
+  <!-- ═══════ ABOUT ═══════ -->
+  <section id="about" class="sec about-sec">
+    <div class="sec-bg-txt">ABOUT</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">Who I Am</span>
+        <h2 class="sec-title">About <span class="grad">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo-col" data-reveal>
+          <div class="apc-card tilt">
+            <img src="ahmad.jpg" alt="Ahmad Mustafa" class="apc-img"/>
+            <div class="apc-overlay">
+              <div class="apc-ov-item"><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</div>
+              <div class="apc-ov-item"><i class="fas fa-briefcase"></i> Full Stack Developer</div>
+            </div>
+            <div class="apc-exp">
+              <span class="apc-en">2+</span>
+              <span class="apc-el">Years Exp.</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-info-col" data-reveal data-delay="150">
+          <span class="sec-tag">MERN Stack · Frontend · Backend</span>
+          <h3 class="about-h3">Building Digital Experiences<br/> That <span class="grad">Matter</span></h3>
+          <p class="about-p">With a strong passion for creativity and a commitment to quality, I bring valuable experience and dedication to every project. I focus on understanding client needs and turning ideas into impactful results.</p>
+          <p class="about-p">I specialize in full-stack MERN development — building fast, scalable, and beautiful web applications used by thousands.</p>
+          <div class="about-checks">
+            <div class="ab-check"><i class="fas fa-check-circle"></i> Affordable Prices</div>
+            <div class="ab-check"><i class="fas fa-check-circle"></i> High Quality Product</div>
+            <div class="ab-check"><i class="fas fa-check-circle"></i> On Time Delivery</div>
+          </div>
+          <div class="about-cinfo">
+            <div class="aci"><i class="fas fa-phone"></i><div><small>Phone</small><a href="tel:+923144236077">+92 314 4236077</a></div></div>
+            <div class="aci"><i class="fas fa-envelope"></i><div><small>Email</small><a href="mailto:webahmadmustafa@gmail.com">webahmadmustafa@gmail.com</a></div></div>
+          </div>
+          <a href="Ahmad Mustafa CV.pdf" download class="btn-p mag-btn" data-label="Download" style="display:inline-flex;gap:10px;align-items:center;">
+            Download CV <i class="fas fa-download"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SKILLS ═══════ -->
+  <section id="skills" class="sec skills-sec">
+    <div class="sec-bg-txt">SKILLS</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">What I Know</span>
+        <h2 class="sec-title">My <span class="grad">Expertise</span></h2>
+        <p class="sec-sub">Technologies I use every day to build great products</p>
+      </div>
+      <div class="skills-layout">
+        <!-- Experience -->
+        <div class="exp-col" data-reveal>
+          <h3 class="col-ttl"><i class="fas fa-briefcase"></i> Work Experience</h3>
+          <div class="timeline">
+            <div class="tl-row">
+              <div class="tl-dot"></div>
+              <div class="tl-card tilt">
+                <span class="tl-now">Current</span>
+                <h4>Full Stack Web Developer</h4>
+                <p>Devjix Software Solution</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-dot"></div>
+              <div class="tl-card tilt">
+                <h4>Web Developer</h4>
+                <p>Innovix Software Solution</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-dot"></div>
+              <div class="tl-card tilt">
+                <h4>MERN Stack Developer</h4>
+                <p>Fission Monster</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="col-ttl" style="margin-top:36px"><i class="fas fa-graduation-cap"></i> Education</h3>
+          <div class="timeline">
+            <div class="tl-row">
+              <div class="tl-dot edu"></div>
+              <div class="tl-card tilt">
+                <h4>Full Stack Web Developer</h4>
+                <p>Ideaveristy Institute — Arfa Tower</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-dot edu"></div>
+              <div class="tl-card tilt">
+                <h4>ADP in Web Development</h4>
+                <p>Virtual University of Pakistan</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-dot edu"></div>
+              <div class="tl-card tilt">
+                <h4>ICS</h4>
+                <p>Punjab Group of Colleges</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Skill bars + icons -->
+        <div class="sk-col" data-reveal data-delay="150">
+          <h3 class="col-ttl"><i class="fas fa-code"></i> Skill Level</h3>
+          <div class="sbars">
+            <div class="sbar"><div class="sb-top"><span>React / Next.js</span><span class="sb-pct">92%</span></div><div class="sb-track"><div class="sb-fill" data-w="92" style="--bc:linear-gradient(90deg,#a855f7,#ec4899)"></div></div></div>
+            <div class="sbar"><div class="sb-top"><span>HTML / CSS / Tailwind</span><span class="sb-pct">95%</span></div><div class="sb-track"><div class="sb-fill" data-w="95" style="--bc:linear-gradient(90deg,#06b6d4,#3b82f6)"></div></div></div>
+            <div class="sbar"><div class="sb-top"><span>JavaScript / TypeScript</span><span class="sb-pct">90%</span></div><div class="sb-track"><div class="sb-fill" data-w="90" style="--bc:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div></div>
+            <div class="sbar"><div class="sb-top"><span>Node.js / Express</span><span class="sb-pct">88%</span></div><div class="sb-track"><div class="sb-fill" data-w="88" style="--bc:linear-gradient(90deg,#10b981,#3b82f6)"></div></div></div>
+            <div class="sbar"><div class="sb-top"><span>MongoDB / Database</span><span class="sb-pct">85%</span></div><div class="sb-track"><div class="sb-fill" data-w="85" style="--bc:linear-gradient(90deg,#3b82f6,#06b6d4)"></div></div></div>
+            <div class="sbar"><div class="sb-top"><span>UI / UX Design</span><span class="sb-pct">80%</span></div><div class="sb-track"><div class="sb-fill" data-w="80" style="--bc:linear-gradient(90deg,#ec4899,#a855f7)"></div></div></div>
+          </div>
+          <h3 class="col-ttl" style="margin-top:32px"><i class="fas fa-tools"></i> Tech Stack</h3>
+          <div class="tech-g">
+            <div class="ti tilt"><i class="fab fa-react" style="color:#61DAFB"></i><span>React</span></div>
+            <div class="ti tilt"><i class="fab fa-node-js" style="color:#339933"></i><span>Node</span></div>
+            <div class="ti tilt"><i class="fab fa-js" style="color:#F7DF1E"></i><span>JS</span></div>
+            <div class="ti tilt"><i class="fab fa-html5" style="color:#E34F26"></i><span>HTML</span></div>
+            <div class="ti tilt"><i class="fab fa-css3-alt" style="color:#1572B6"></i><span>CSS</span></div>
+            <div class="ti tilt"><i class="fas fa-database" style="color:#47A248"></i><span>MongoDB</span></div>
+            <div class="ti tilt"><i class="fab fa-git-alt" style="color:#F05032"></i><span>Git</span></div>
+            <div class="ti tilt"><i class="fab fa-figma" style="color:#F24E1E"></i><span>Figma</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SERVICES ═══════ -->
+  <section id="services" class="sec services-sec">
+    <div class="sec-bg-txt">SERVICES</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">What I Offer</span>
+        <h2 class="sec-title">My <span class="grad">Services</span></h2>
+        <p class="sec-sub">Comprehensive web solutions tailored to your needs</p>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card tilt" data-reveal>
+          <div class="srv-num">01</div>
+          <div class="srv-ico"><i class="fas fa-globe"></i></div>
+          <h3>Website Development</h3>
+          <p>Tailored websites built from scratch to match your brand. Clean, responsive, and user-focused designs using the latest tech.</p>
+          <div class="srv-tags"><span>MERN</span><span>React</span><span>Node.js</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="srv-card tilt featured-srv" data-reveal data-delay="100">
+          <div class="srv-num">02</div>
+          <div class="srv-ico"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Responsive Design</h3>
+          <p>Your site looks perfect on every screen — mobile, tablet, desktop. Mobile-first approach with pixel-perfect precision.</p>
+          <div class="srv-tags"><span>Mobile First</span><span>CSS3</span><span>Tailwind</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="srv-card tilt" data-reveal data-delay="200">
+          <div class="srv-num">03</div>
+          <div class="srv-ico"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Seamless digital experiences that look great and feel intuitive. From wireframes to polished interfaces users love.</p>
+          <div class="srv-tags"><span>Figma</span><span>Design Systems</span><span>Prototyping</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="srv-card tilt" data-reveal data-delay="100">
+          <div class="srv-num">04</div>
+          <div class="srv-ico"><i class="fas fa-server"></i></div>
+          <h3>Backend & APIs</h3>
+          <p>Robust server-side solutions. RESTful APIs, database architecture, authentication & cloud deployment.</p>
+          <div class="srv-tags"><span>Node.js</span><span>MongoDB</span><span>REST API</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="srv-card tilt" data-reveal data-delay="200">
+          <div class="srv-num">05</div>
+          <div class="srv-ico"><i class="fas fa-cash-register"></i></div>
+          <h3>ERP / POS Systems</h3>
+          <p>Custom enterprise resource planning and point-of-sale systems tailored to your business — like the Sale X ERP/POS.</p>
+          <div class="srv-tags"><span>ERP</span><span>POS</span><span>Business</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="srv-card tilt" data-reveal data-delay="300">
+          <div class="srv-num">06</div>
+          <div class="srv-ico"><i class="fas fa-tachometer-alt"></i></div>
+          <h3>Performance & SEO</h3>
+          <p>Speed up your site with code optimization, lazy loading, caching, and modern best practices for top search rankings.</p>
+          <div class="srv-tags"><span>Optimization</span><span>SEO</span><span>Speed</span></div>
+          <div class="srv-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PROJECTS ═══════ -->
+  <section id="projects" class="sec projects-sec">
+    <div class="sec-bg-txt">WORK</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">My Portfolio</span>
+        <h2 class="sec-title">Featured <span class="grad">Projects</span></h2>
+        <p class="sec-sub">Real projects — real impact</p>
+      </div>
+
+      <div class="proj-grid">
+
+        <!-- Project 1 — Full width featured -->
+        <div class="pj pj-featured" data-reveal>
+          <div class="pj-img-box">
+            <div class="pj-bg" style="background:linear-gradient(135deg,#0f0c29,#302b63,#24243e)">
+              <div class="pj-icon-big"><i class="fas fa-layer-group"></i></div>
+              <!-- Decorative browser mockup -->
+              <div class="pj-mockup">
+                <div class="pj-bar"><span></span><span></span><span></span></div>
+                <div class="pj-screen">
+                  <div class="pj-line l1"></div>
+                  <div class="pj-line l2"></div>
+                  <div class="pj-cards-demo">
+                    <div class="pj-cd"></div>
+                    <div class="pj-cd"></div>
+                    <div class="pj-cd"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pj-hover-overlay">
+              <a href="http://ahmadmustafa.devjix.com/" target="_blank" class="pj-link">
+                <i class="fas fa-external-link-alt"></i> Live Demo
+              </a>
+              <a href="#" class="pj-link pj-link-alt">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+          <div class="pj-info">
+            <div class="pj-meta">
+              <span class="pj-cat">Full Stack Platform</span>
+              <span class="pj-status live">● Live</span>
+            </div>
+            <h3>Devjix Platform</h3>
+            <p>A comprehensive software solutions platform for managing digital products, client services, and team collaboration. Built end-to-end with the MERN stack.</p>
+            <div class="pj-tech">
+              <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="pj" data-reveal data-delay="100">
+          <div class="pj-img-box">
+            <div class="pj-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)">
+              <div class="pj-icon-big"><i class="fas fa-cash-register"></i></div>
+              <div class="pj-mockup pj-mockup-sm">
+                <div class="pj-bar"><span></span><span></span><span></span></div>
+                <div class="pj-screen">
+                  <div class="pj-table-demo">
+                    <div class="pj-tr h"></div>
+                    <div class="pj-tr"></div>
+                    <div class="pj-tr"></div>
+                    <div class="pj-tr"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pj-hover-overlay">
+              <a href="#" class="pj-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#" class="pj-link pj-link-alt"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="pj-info">
+            <div class="pj-meta">
+              <span class="pj-cat">ERP / POS System ⭐</span>
+              <span class="pj-status live">● Featured</span>
+            </div>
+            <h3>Sale X ERP / POS</h3>
+            <p>Enterprise-level ERP and Point of Sale system with inventory, analytics, multi-branch support and real-time reporting.</p>
+            <div class="pj-tech">
+              <span>MERN</span><span>ERP</span><span>POS</span><span>Analytics</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="pj" data-reveal data-delay="200">
+          <div class="pj-img-box">
+            <div class="pj-bg" style="background:linear-gradient(135deg,#0d1117,#161b22,#21262d)">
+              <div class="pj-icon-big"><i class="fas fa-store"></i></div>
+              <div class="pj-mockup pj-mockup-sm">
+                <div class="pj-bar"><span></span><span></span><span></span></div>
+                <div class="pj-screen">
+                  <div class="pj-shop-demo">
+                    <div class="pj-sp"></div>
+                    <div class="pj-sp"></div>
+                    <div class="pj-sp"></div>
+                    <div class="pj-sp"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pj-hover-overlay">
+              <a href="#" class="pj-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#" class="pj-link pj-link-alt"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="pj-info">
+            <div class="pj-meta">
+              <span class="pj-cat">E-Commerce</span>
+              <span class="pj-status">● Development</span>
+            </div>
+            <h3>E-Commerce Store</h3>
+            <p>Modern online store with cart, payment gateway integration, product management and a full admin dashboard.</p>
+            <div class="pj-tech">
+              <span>React</span><span>Node.js</span><span>Stripe</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="pj" data-reveal data-delay="100">
+          <div class="pj-img-box">
+            <div class="pj-bg" style="background:linear-gradient(135deg,#0a0a0a,#1a1a1a,#111)">
+              <div class="pj-icon-big"><i class="fas fa-chart-line"></i></div>
+              <div class="pj-mockup pj-mockup-sm">
+                <div class="pj-bar"><span></span><span></span><span></span></div>
+                <div class="pj-screen">
+                  <div class="pj-chart-demo">
+                    <div class="pj-bar-v" style="height:60%"></div>
+                    <div class="pj-bar-v" style="height:80%"></div>
+                    <div class="pj-bar-v" style="height:45%"></div>
+                    <div class="pj-bar-v" style="height:90%"></div>
+                    <div class="pj-bar-v" style="height:70%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pj-hover-overlay">
+              <a href="#" class="pj-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+              <a href="#" class="pj-link pj-link-alt"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+          <div class="pj-info">
+            <div class="pj-meta">
+              <span class="pj-cat">Dashboard</span>
+              <span class="pj-status live">● Live</span>
+            </div>
+            <h3>Admin Dashboard</h3>
+            <p>Real-time analytics dashboard with interactive charts, user management and live data reporting.</p>
+            <div class="pj-tech">
+              <span>React</span><span>Chart.js</span><span>Node.js</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TESTIMONIALS ═══════ -->
+  <section id="testimonials" class="sec testi-sec">
+    <div class="sec-bg-txt">REVIEWS</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">Client Reviews</span>
+        <h2 class="sec-title">What Clients <span class="grad">Say</span></h2>
+      </div>
+      <div class="testi-slider" data-reveal>
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"Working with Ahmad was a smooth and professional experience. He understood exactly what I needed and delivered a beautiful, responsive website ahead of schedule!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#a855f7,#ec4899)">A</div>
+              <div><strong>Amir Wasif</strong><small>CEO, Devjix</small></div>
+            </div>
+          </div>
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"Ahmad is a brilliant MERN stack developer. The quality of code and the modern UI/UX design he delivered was beyond our expectations. Highly recommended!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">J</div>
+              <div><strong>John Doe</strong><small>Founder, Sale X</small></div>
+            </div>
+          </div>
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"Excellent developer! Ahmad built our entire platform from scratch with clean code, amazing performance, and a stunning design. Will definitely work again!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#10b981,#3b82f6)">S</div>
+              <div><strong>Sara Ahmed</strong><small>Product Manager, TechPK</small></div>
+            </div>
+          </div>
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"The ERP system Ahmad built transformed our business operations completely. Real-time data, beautiful UI, and rock-solid performance. Outstanding work!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">M</div>
+              <div><strong>Muhammad Ali</strong><small>Director, AlphaCorp</small></div>
+            </div>
+          </div>
+          <!-- duplicates for infinite scroll -->
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"Working with Ahmad was a smooth and professional experience. He understood exactly what I needed and delivered a beautiful, responsive website ahead of schedule!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#a855f7,#ec4899)">A</div>
+              <div><strong>Amir Wasif</strong><small>CEO, Devjix</small></div>
+            </div>
+          </div>
+          <div class="testi-card tilt">
+            <div class="tc-q"><i class="fas fa-quote-left"></i></div>
+            <div class="tc-stars">★★★★★</div>
+            <p>"Ahmad is a brilliant MERN stack developer. The quality of code and the modern UI/UX design he delivered was beyond our expectations. Highly recommended!"</p>
+            <div class="tc-auth">
+              <div class="tc-av" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)">J</div>
+              <div><strong>John Doe</strong><small>Founder, Sale X</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TELL US — Crafton-style ═══════ -->
+  <section id="tellus" class="tellus">
+    <div class="tl-blob tl-b1"></div>
+    <div class="tl-blob tl-b2"></div>
+    <div class="tellus-wrap">
+      <div class="tl-left">
+        <span class="tl-eyebrow">Ready to Start?</span>
+        <h2 class="tl-heading">
+          Let's Build<br/>
+          <span class="tl-stroke">Something</span><br/>
+          <em class="grad">Amazing</em>
+        </h2>
+        <p class="tl-desc">Have a project in mind? I'm one message away. Let's turn your ideas into a stunning digital reality.</p>
+      </div>
+      <div class="tl-right">
+        <a href="#contact" class="tl-big-btn mag-btn" data-label="Let's Go!">
+          <span class="tlb-txt">Let's Talk</span>
+          <span class="tlb-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+        <div class="tl-links">
+          <a href="mailto:webahmadmustafa@gmail.com" class="tl-link">
+            <i class="fas fa-envelope"></i> webahmadmustafa@gmail.com
+          </a>
+          <a href="tel:+923144236077" class="tl-link">
+            <i class="fas fa-phone"></i> +92 314 4236077
+          </a>
+          <a href="https://wa.me/923144236077" target="_blank" class="tl-link wa">
+            <i class="fab fa-whatsapp"></i> WhatsApp Now
+          </a>
+        </div>
+        <div class="tl-socials">
+          <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <!-- Animated number strip -->
+    <div class="tl-stats">
+      <div class="tls-i"><span>2+</span> Years Experience</div>
+      <div class="tls-sep">|</div>
+      <div class="tls-i"><span>50+</span> Projects Delivered</div>
+      <div class="tls-sep">|</div>
+      <div class="tls-i"><span>30+</span> Happy Clients</div>
+      <div class="tls-sep">|</div>
+      <div class="tls-i"><span>100%</span> Client Satisfaction</div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section id="contact" class="sec contact-sec">
+    <div class="sec-bg-txt">CONTACT</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">Get In Touch</span>
+        <h2 class="sec-title">Send Me a <span class="grad">Message</span></h2>
+        <p class="sec-sub">Fill the form below and I'll get back to you within 24 hours</p>
+      </div>
+      <div class="contact-layout">
+        <div class="c-info" data-reveal>
+          <h3>Let's Work <span class="grad">Together</span></h3>
+          <p>I'm available for freelance projects, full-time roles, and collaborations. Let's build something great!</p>
+          <div class="c-cards">
+            <div class="c-card tilt">
+              <div class="cc-ico" style="background:linear-gradient(135deg,#a855f7,#ec4899)"><i class="fas fa-map-marker-alt"></i></div>
+              <div><small>Location</small><strong>Lahore, Pakistan</strong></div>
+            </div>
+            <div class="c-card tilt">
+              <div class="cc-ico" style="background:linear-gradient(135deg,#3b82f6,#06b6d4)"><i class="fas fa-phone"></i></div>
+              <div><small>Phone</small><a href="tel:+923144236077"><strong>+92 314 4236077</strong></a></div>
+            </div>
+            <div class="c-card tilt">
+              <div class="cc-ico" style="background:linear-gradient(135deg,#10b981,#3b82f6)"><i class="fas fa-envelope"></i></div>
+              <div><small>Email</small><a href="mailto:webahmadmustafa@gmail.com"><strong>webahmadmustafa@gmail.com</strong></a></div>
+            </div>
+            <div class="c-card tilt">
+              <div class="cc-ico" style="background:linear-gradient(135deg,#25D366,#128C7E)"><i class="fab fa-whatsapp"></i></div>
+              <div><small>WhatsApp</small><a href="https://wa.me/923144236077" target="_blank"><strong>Chat Now</strong></a></div>
+            </div>
+          </div>
+          <div class="c-soc">
+            <a href="https://github.com/" target="_blank" class="soc-a"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank" class="soc-a"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://facebook.com/" target="_blank" class="soc-a"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com/" target="_blank" class="soc-a"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="c-form-box" data-reveal data-delay="150">
+          <form id="cForm">
+            <div class="cf-row">
+              <div class="cf-g">
+                <label>Full Name</label>
+                <div class="cf-inp"><i class="fas fa-user"></i><input type="text" name="name" placeholder="Your Name" required/></div>
+              </div>
+              <div class="cf-g">
+                <label>Email</label>
+                <div class="cf-inp"><i class="fas fa-envelope"></i><input type="email" name="email" placeholder="your@email.com" required/></div>
+              </div>
+            </div>
+            <div class="cf-g">
+              <label>Service</label>
+              <div class="cf-inp"><i class="fas fa-cogs"></i>
+                <select name="service">
+                  <option value="">Select Service</option>
+                  <option>Website Development</option>
+                  <option>MERN Stack App</option>
+                  <option>UI/UX Design</option>
+                  <option>ERP / POS System</option>
+                  <option>Responsive Design</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="cf-g">
+              <label>Message</label>
+              <div class="cf-inp"><i class="fas fa-comment-alt"></i><textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea></div>
+            </div>
+            <button type="submit" class="btn-p mag-btn" data-label="Send!" style="width:100%;justify-content:center;">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="ft-inner">
+      <a href="#home" class="nav-logo">
+        <span class="nl-bracket">&lt;</span>Ahmad<span class="nl-bracket">/&gt;</span>
+      </a>
+      <p class="ft-tag">Turning Complex Logic Into Simple, Powerful Web Solutions.</p>
+      <div class="ft-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <div class="ft-soc">
+        <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p class="ft-copy">© 2026 Ahmad Mustafa — Designed &amp; Developed by <a href="http://ahmadmustafa.devjix.com/" target="_blank" class="grad">Devjix</a></p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="btt" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- Toast -->
+  <div id="toast"><i class="fas fa-check-circle"></i><span id="toastTxt"></span></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
