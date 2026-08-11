@@ -1,1 +1,445 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="About Ahmad Mustafa — Full Stack MERN Developer & UI/UX Designer. Learn about my journey, skills, education, and experience."/>
+  <title>About Me | Ahmad Mustafa — Full Stack MERN Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    :root{--bg:#060612;--bg2:#09091c;--card:rgba(255,255,255,0.04);--bd:rgba(255,255,255,0.07);--bd-p:rgba(168,85,247,0.4);--pu:#a855f7;--pk:#ec4899;--cy:#06b6d4;--bl:#3b82f6;--gr:#22c55e;--gp:linear-gradient(135deg,#a855f7,#ec4899);--t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;--ff:'Outfit',sans-serif;--ff2:'Space Grotesk',sans-serif;--r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:32px;--r-full:9999px;--nav-h:72px;--tr:0.3s cubic-bezier(0.4,0,0.2,1);--tr-out:0.5s cubic-bezier(0.23,1,0.32,1)}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+    body{font-family:var(--ff);background:var(--bg);color:var(--t1);overflow-x:hidden;line-height:1.7;cursor:none}
+    a{text-decoration:none;color:inherit}ul{list-style:none}button{border:none;background:none;font-family:inherit;cursor:none}img{max-width:100%;display:block}
+    ::selection{background:rgba(168,85,247,.3);color:#fff}::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--gp);border-radius:99px}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+    .grad{background:var(--gp);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .sec-tag{display:inline-block;padding:6px 20px;border:1px solid rgba(168,85,247,.3);border-radius:var(--r-full);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pu);background:rgba(168,85,247,.08);margin-bottom:14px}
+    #cur-dot{width:10px;height:10px;background:var(--pu);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:screen}
+    #cur-ring{width:36px;height:36px;border:2px solid rgba(168,85,247,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .12s,width .3s,height .3s,border-color .3s}
+    #scroll-line{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--gp);z-index:9999}
+    #nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);transition:background var(--tr),box-shadow var(--tr)}
+    #nav.scrolled{background:rgba(6,6,18,.85);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--bd)}
+    .nav-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);height:100%;display:flex;align-items:center;gap:2rem}
+    .nav-logo{font-family:var(--ff2);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;margin-right:auto}
+    .nl-bracket{color:var(--pu);font-size:1.1em}
+    .nav-menu{display:flex;gap:2rem}
+    .nl{font-size:.9rem;font-weight:500;color:var(--t2);position:relative;padding-bottom:4px;transition:color var(--tr)}
+    .nl::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gp);border-radius:2px;transition:width var(--tr)}
+    .nl:hover,.nl.active{color:var(--t1)}.nl:hover::after,.nl.active::after{width:100%}
+    .nav-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:var(--r-full);background:var(--gp);color:#fff;font-size:.85rem;font-weight:600;transition:opacity var(--tr),transform var(--tr)}
+    .nav-btn:hover{opacity:.85;transform:translateY(-2px)}
+    .burger{display:none;flex-direction:column;gap:5px;width:26px}
+    .burger span{display:block;height:2px;background:var(--t1);border-radius:2px}
+    /* HERO */
+    .page-hero{position:relative;min-height:440px;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden}
+    .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;pointer-events:none}
+    .bl-1{width:500px;height:500px;background:radial-gradient(circle,#a855f7,transparent);top:-10%;left:-5%;animation:blobDrift 12s ease-in-out infinite alternate}
+    .bl-2{width:400px;height:400px;background:radial-gradient(circle,#3b82f6,transparent);bottom:-10%;right:5%;animation:blobDrift 16s ease-in-out infinite alternate-reverse}
+    .bl-3{width:300px;height:300px;background:radial-gradient(circle,#ec4899,transparent);top:30%;left:40%;animation:blobDrift 10s ease-in-out infinite alternate}
+    @keyframes blobDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,20px) scale(1.1)}}
+    .ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(168,85,247,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.05) 1px,transparent 1px);background-size:50px 50px}
+    .ph-content{position:relative;z-index:2;padding:clamp(70px,10vw,130px) 0 clamp(40px,6vw,80px)}
+    .ph-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 20px;border-radius:var(--r-full);border:1px solid rgba(168,85,247,.3);background:rgba(168,85,247,.08);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pu);margin-bottom:24px}
+    .ph-dot{width:6px;height:6px;border-radius:50%;background:var(--pu);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+    .ph-title{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-bottom:16px}
+    .ph-subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--t2);max-width:560px;line-height:1.7;margin-bottom:32px}
+    .ph-crumbs{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--t3)}
+    .ph-crumbs a{color:var(--pu)}
+    /* SECTIONS */
+    .sec{padding:clamp(80px,10vw,130px) 0;position:relative;overflow:hidden}
+    .sec-bg-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(60px,12vw,160px);font-weight:900;color:rgba(255,255,255,0.018);letter-spacing:.12em;pointer-events:none;white-space:nowrap;z-index:0;user-select:none}
+    .sec-hd{text-align:center;margin-bottom:clamp(40px,6vw,72px);position:relative;z-index:1}
+    .sec-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:12px;letter-spacing:-.02em}
+    .sec-sub{font-size:.95rem;color:var(--t2);max-width:520px;margin:0 auto}
+    [data-reveal]{opacity:0;transform:translateY(40px);transition:opacity .7s var(--tr-out),transform .7s var(--tr-out)}
+    [data-reveal].revealed{opacity:1;transform:translateY(0)}
+    /* ABOUT GRID */
+    .about-full-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;position:relative;z-index:1}
+    .afc-card{position:relative;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--bd);background:var(--card)}
+    .afc-img{width:100%;height:480px;object-fit:cover;object-position:top center;transition:transform .6s var(--tr-out)}
+    .afc-card:hover .afc-img{transform:scale(1.04)}
+    .afc-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(6,6,18,.95),transparent);padding:24px;display:flex;gap:10px;flex-wrap:wrap}
+    .afc-ov-item{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--r-full);background:rgba(255,255,255,.07);border:1px solid var(--bd);font-size:.78rem;color:var(--t1);backdrop-filter:blur(10px)}
+    .afc-ov-item i{color:var(--pu)}
+    .afc-badge{position:absolute;top:20px;right:20px;background:var(--gp);border-radius:var(--r-md);padding:10px 16px;display:flex;flex-direction:column;align-items:center;box-shadow:0 8px 32px rgba(168,85,247,.4)}
+    .afc-badge-n{font-size:1.6rem;font-weight:900;line-height:1;color:#fff}
+    .afc-badge-l{font-size:.65rem;color:rgba(255,255,255,.8);letter-spacing:.1em;text-transform:uppercase}
+    .af-deco{position:absolute;border-radius:var(--r-md);padding:10px 16px;display:flex;align-items:center;gap:8px;background:rgba(9,9,28,.85);border:1px solid var(--bd);backdrop-filter:blur(12px);font-size:.78rem;font-weight:600;white-space:nowrap;animation:floatY 4s ease-in-out infinite alternate}
+    .af-deco.d1{bottom:110px;left:-28px;animation-delay:0s}
+    .af-deco.d2{top:60px;left:-18px;animation-delay:2s}
+    @keyframes floatY{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+    .af-heading{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;line-height:1.15;letter-spacing:-.02em;margin:14px 0 20px}
+    .af-para{font-size:.97rem;color:var(--t2);line-height:1.9;margin-bottom:16px}
+    .af-checks{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+    .af-check{display:flex;align-items:center;gap:12px;font-size:.91rem}
+    .af-check i{color:var(--pu);font-size:1rem;flex-shrink:0}
+    .af-contact{display:flex;flex-direction:column;gap:12px;margin:26px 0}
+    .afi{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--bd);transition:border-color var(--tr),transform var(--tr)}
+    .afi:hover{border-color:var(--bd-p);transform:translateX(6px)}
+    .afi-ico{width:38px;height:38px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.95rem;flex-shrink:0;background:rgba(168,85,247,.15);color:var(--pu)}
+    .afi small{display:block;font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+    .afi a,.afi span{color:var(--t1);font-weight:600;font-size:.88rem;transition:color var(--tr)}
+    .afi a:hover{color:var(--pu)}
+    .af-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+    .btn-p{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:var(--r-full);background:var(--gp);color:#fff;font-weight:700;font-size:.9rem;transition:transform var(--tr),box-shadow var(--tr);box-shadow:0 4px 20px rgba(168,85,247,.35)}
+    .btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(168,85,247,.5)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:var(--r-full);border:1px solid var(--bd-p);color:var(--pu);font-weight:700;font-size:.9rem;transition:transform var(--tr),background var(--tr);background:rgba(168,85,247,.06)}
+    .btn-ghost:hover{background:rgba(168,85,247,.15);transform:translateY(-3px)}
+    /* FACTS */
+    .facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:clamp(14px,2.5vw,24px);position:relative;z-index:1}
+    .fact-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:clamp(22px,3vw,34px) 20px;text-align:center;transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr)}
+    .fact-card:hover{border-color:var(--bd-p);transform:translateY(-8px);box-shadow:0 16px 48px rgba(168,85,247,.15)}
+    .fact-ico{width:58px;height:58px;margin:0 auto 16px;border-radius:var(--r-md);display:grid;place-items:center;font-size:1.4rem}
+    .fact-n{font-size:clamp(2rem,5vw,3rem);font-weight:900;background:var(--gp);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+    .fact-l{font-size:.82rem;color:var(--t2);font-weight:500}
+    /* SKILLS */
+    .sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:clamp(14px,2.5vw,24px);position:relative;z-index:1}
+    .sk-cat-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:clamp(18px,2.5vw,28px);transition:border-color var(--tr),transform var(--tr)}
+    .sk-cat-card:hover{border-color:var(--bd-p);transform:translateY(-6px)}
+    .skc-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .skc-ico{width:44px;height:44px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:1.15rem;flex-shrink:0}
+    .skc-head h3{font-size:.95rem;font-weight:700}
+    .sk-items{display:flex;flex-wrap:wrap;gap:7px}
+    .sk-pill{padding:5px 12px;border-radius:var(--r-full);font-size:.75rem;font-weight:600;border:1px solid var(--bd);background:rgba(255,255,255,.04);color:var(--t2);transition:border-color var(--tr),color var(--tr),background var(--tr)}
+    .sk-pill:hover{border-color:var(--pu);color:var(--pu);background:rgba(168,85,247,.08)}
+    .skill-bars-wrap{margin-top:clamp(48px,6vw,80px);position:relative;z-index:1}
+    .sb-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;text-align:center;margin-bottom:clamp(28px,4vw,44px);letter-spacing:-.02em}
+    .sbars-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+    .sbar{margin-bottom:4px}.sb-top{display:flex;justify-content:space-between;font-size:.84rem;font-weight:600;margin-bottom:7px}
+    .sb-pct{color:var(--pu);font-weight:700}
+    .sb-track{height:6px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden}
+    .sb-fill{height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.23,1,.32,1)}
+    /* JOURNEY */
+    .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);position:relative;z-index:1}
+    .col-ttl{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:800;margin-bottom:26px}
+    .col-ttl i{color:var(--pu)}
+    .timeline{position:relative;padding-left:20px}
+    .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--pu),var(--pk),transparent);border-radius:2px}
+    .tl-row{position:relative;padding-bottom:26px}
+    .tl-dot{position:absolute;left:-25px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--pu);border:2px solid var(--bg2);box-shadow:0 0 12px rgba(168,85,247,.7)}
+    .tl-dot.edu{background:var(--cy);box-shadow:0 0 12px rgba(6,182,212,.7)}
+    .tl-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-md);padding:16px 18px;transition:border-color var(--tr),transform var(--tr)}
+    .tl-card:hover{border-color:var(--bd-p);transform:translateX(6px)}
+    .tl-now{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);padding:2px 10px;border-radius:var(--r-full);background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);margin-bottom:8px}
+    .tl-card h4{font-size:.92rem;font-weight:700;margin-bottom:3px}
+    .tl-card p{font-size:.8rem;color:var(--t2)}
+    .tl-year{font-size:.72rem;color:var(--pu);font-weight:600;margin-top:4px}
+    /* PERSONA */
+    .persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start;position:relative;z-index:1}
+    .persona-values{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+    .pv-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--bd);transition:border-color var(--tr),transform var(--tr)}
+    .pv-item:hover{border-color:var(--bd-p);transform:translateX(8px)}
+    .pv-ico{width:40px;height:40px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:.95rem;flex-shrink:0}
+    .pv-item h4{font-size:.88rem;font-weight:700;margin-bottom:2px}
+    .pv-item p{font-size:.78rem;color:var(--t2);margin:0}
+    .persona-bubbles{display:flex;flex-wrap:wrap;gap:10px}
+    .pb{padding:9px 18px;border-radius:var(--r-full);border:1px solid var(--bd);background:var(--card);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:8px;transition:border-color var(--tr),transform var(--tr),background var(--tr)}
+    .pb:hover{border-color:var(--bd-p);background:rgba(168,85,247,.08);transform:scale(1.05)}
+    .pb i{color:var(--pu)}
+    .bio-card{margin-top:28px;padding:22px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg)}
+    .bio-row{display:flex;justify-content:space-between;font-size:.83rem;padding:4px 0}
+    /* CTA */
+    .cta-sec{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(236,72,153,.07));border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:clamp(80px,10vw,130px) 0}
+    .cta-blob{position:absolute;border-radius:50%;filter:blur(80px)}
+    .cta-blob1{width:500px;height:500px;background:radial-gradient(circle,rgba(168,85,247,.2),transparent);top:-100px;right:-100px}
+    .cta-blob2{width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,.15),transparent);bottom:-100px;left:-100px}
+    .cta-content{position:relative;z-index:1;text-align:center}
+    .cta-content h2{font-size:clamp(2rem,5vw,4rem);font-weight:900;letter-spacing:-.03em;margin-bottom:18px}
+    .cta-content>p{font-size:1rem;color:var(--t2);max-width:500px;margin:0 auto 34px}
+    .cta-btns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+    .soc-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--bd);color:var(--t2);font-size:.95rem;transition:color var(--tr),border-color var(--tr),transform var(--tr)}
+    .soc-btn:hover{color:var(--pu);border-color:var(--bd-p);transform:translateY(-3px)}
+    /* FOOTER */
+    footer{background:var(--bg2);border-top:1px solid var(--bd);padding:40px 0;text-align:center}
+    .ft-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .ft-tag{font-size:.83rem;color:var(--t3);max-width:400px}
+    .ft-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+    .ft-links a{font-size:.83rem;color:var(--t2);transition:color var(--tr)}
+    .ft-links a:hover{color:var(--pu)}
+    .ft-soc{display:flex;gap:12px}
+    .ft-soc a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:.88rem;background:var(--card);border:1px solid var(--bd);color:var(--t2);transition:background var(--tr),color var(--tr),border-color var(--tr),transform var(--tr)}
+    .ft-soc a:hover{background:rgba(168,85,247,.15);color:var(--pu);border-color:var(--bd-p);transform:translateY(-3px)}
+    .ft-copy{font-size:.76rem;color:var(--t3)}
+    #btt{position:fixed;bottom:28px;right:28px;z-index:999;width:44px;height:44px;border-radius:50%;background:var(--gp);color:#fff;font-size:1rem;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity var(--tr),transform var(--tr),box-shadow var(--tr);box-shadow:0 4px 18px rgba(168,85,247,.4)}
+    #btt.show{opacity:1;pointer-events:all;transform:translateY(0)}#btt:hover{box-shadow:0 8px 28px rgba(168,85,247,.6);transform:translateY(-3px)}
+    @media(max-width:900px){
+      .about-full-grid{grid-template-columns:1fr}.afc-img{height:340px}.af-deco{display:none}
+      .journey-grid{grid-template-columns:1fr}.sbars-grid{grid-template-columns:1fr}.persona-grid{grid-template-columns:1fr}
+      .nav-menu{display:none;position:fixed;inset:0;background:rgba(6,6,18,.97);flex-direction:column;align-items:center;justify-content:center;gap:2.4rem}
+      .nav-menu.open{display:flex}.burger{display:flex}
+    }
+    @media(max-width:600px){.facts-grid{grid-template-columns:1fr 1fr}.sk-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div id="cur-dot"></div>
+  <div id="cur-ring"></div>
+  <div id="scroll-line"></div>
+
+  <nav id="nav">
+    <div class="nav-wrap">
+      <a href="index.html" class="nav-logo"><span class="nl-bracket">&lt;</span>Ahmad<span class="nl-bracket">/&gt;</span></a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html#home" class="nl">Home</a></li>
+        <li><a href="about.html" class="nl active">About</a></li>
+        <li><a href="index.html#skills" class="nl">Skills</a></li>
+        <li><a href="index.html#services" class="nl">Services</a></li>
+        <li><a href="index.html#projects" class="nl">Projects</a></li>
+        <li><a href="index.html#testimonials" class="nl">Reviews</a></li>
+        <li><a href="index.html#contact" class="nl">Contact</a></li>
+      </ul>
+      <a href="Ahmad Mustafa CV.pdf" download class="nav-btn">Download CV <i class="fas fa-download"></i></a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="ph-grid"></div>
+    <div class="blob bl-1"></div><div class="blob bl-2"></div><div class="blob bl-3"></div>
+    <div class="wrap" style="position:relative;z-index:2;width:100%">
+      <div class="ph-content" data-reveal>
+        <div class="ph-eyebrow"><span class="ph-dot"></span> Get To Know Me</div>
+        <h1 class="ph-title">About <span class="grad">Ahmad</span><br/>Mustafa</h1>
+        <p class="ph-subtitle">MERN Stack Developer &amp; UI/UX Designer passionate about building digital experiences that are fast, beautiful, and meaningful.</p>
+        <div class="ph-crumbs"><a href="index.html">Home</a><span style="color:var(--t3)">/</span><span style="color:var(--t2)">About Me</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO I AM -->
+  <section class="sec" style="background:var(--bg2)">
+    <div class="sec-bg-txt">ABOUT</div>
+    <div class="wrap">
+      <div class="about-full-grid">
+        <div style="position:relative" data-reveal>
+          <div class="afc-card">
+            <img src="ahmad.jpg" alt="Ahmad Mustafa" class="afc-img"/>
+            <div class="afc-overlay">
+              <div class="afc-ov-item"><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</div>
+              <div class="afc-ov-item"><i class="fas fa-briefcase"></i> Full Stack Developer</div>
+              <div class="afc-ov-item"><i class="fas fa-circle" style="color:var(--gr);font-size:.45rem"></i> Available</div>
+            </div>
+            <div class="afc-badge"><span class="afc-badge-n">2+</span><span class="afc-badge-l">Yrs Exp</span></div>
+          </div>
+          <div class="af-deco d1"><i class="fab fa-react" style="color:#61DAFB"></i> React.js</div>
+          <div class="af-deco d2"><i class="fas fa-fire" style="color:#ec4899"></i> 50+ Projects</div>
+        </div>
+        <div data-reveal data-delay="150">
+          <span class="sec-tag">Who I Am</span>
+          <h2 class="af-heading">Building Digital Experiences<br/>That <span class="grad">Matter</span></h2>
+          <p class="af-para">I'm Ahmad Mustafa, a Full Stack MERN Developer &amp; UI/UX Designer based in Lahore, Pakistan. With over 2 years of professional experience, I specialize in crafting scalable, high-performance web applications that leave a lasting impression.</p>
+          <p class="af-para">My journey started with a deep curiosity for how things work on the web. Today, I work across the full stack — from designing pixel-perfect interfaces in Figma to building robust REST APIs with Node.js and MongoDB.</p>
+          <p class="af-para">I currently work at <strong style="color:var(--t1)">Devjix Software Solution</strong> where I build enterprise-grade platforms, ERP/POS systems, and custom client solutions. I'm passionate about clean code, great UX, and delivering on time.</p>
+          <div class="af-checks">
+            <div class="af-check"><i class="fas fa-check-circle"></i> Affordable Prices with Premium Quality</div>
+            <div class="af-check"><i class="fas fa-check-circle"></i> On-Time Delivery, Every Time</div>
+            <div class="af-check"><i class="fas fa-check-circle"></i> Clean, Scalable &amp; Maintainable Code</div>
+            <div class="af-check"><i class="fas fa-check-circle"></i> Responsive Design on All Devices</div>
+          </div>
+          <div class="af-contact">
+            <div class="afi"><div class="afi-ico"><i class="fas fa-phone"></i></div><div><small>Phone</small><a href="tel:+923144236077">+92 314 4236077</a></div></div>
+            <div class="afi"><div class="afi-ico"><i class="fas fa-envelope"></i></div><div><small>Email</small><a href="mailto:webahmadmustafa@gmail.com">webahmadmustafa@gmail.com</a></div></div>
+            <div class="afi"><div class="afi-ico"><i class="fas fa-map-marker-alt"></i></div><div><small>Location</small><span>Lahore, Punjab, Pakistan</span></div></div>
+          </div>
+          <div class="af-btns">
+            <a href="Ahmad Mustafa CV.pdf" download class="btn-p">Download CV <i class="fas fa-download"></i></a>
+            <a href="index.html#contact" class="btn-ghost">Hire Me <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN FACTS -->
+  <section class="sec" style="background:var(--bg)">
+    <div class="sec-bg-txt">STATS</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">By The Numbers</span>
+        <h2 class="sec-title">Quick <span class="grad">Facts</span></h2>
+        <p class="sec-sub">A snapshot of my professional journey so far</p>
+      </div>
+      <div class="facts-grid">
+        <div class="fact-card" data-reveal><div class="fact-ico" style="background:rgba(168,85,247,.15)"><i class="fas fa-calendar-alt" style="color:var(--pu)"></i></div><div class="fact-n" data-to="2" data-sfx="+">0</div><div class="fact-l">Years of Experience</div></div>
+        <div class="fact-card" data-reveal data-delay="80"><div class="fact-ico" style="background:rgba(59,130,246,.15)"><i class="fas fa-rocket" style="color:var(--bl)"></i></div><div class="fact-n" data-to="50" data-sfx="+">0</div><div class="fact-l">Projects Completed</div></div>
+        <div class="fact-card" data-reveal data-delay="160"><div class="fact-ico" style="background:rgba(34,197,94,.15)"><i class="fas fa-smile" style="color:var(--gr)"></i></div><div class="fact-n" data-to="30" data-sfx="+">0</div><div class="fact-l">Happy Clients</div></div>
+        <div class="fact-card" data-reveal data-delay="240"><div class="fact-ico" style="background:rgba(236,72,153,.15)"><i class="fas fa-star" style="color:var(--pk)"></i></div><div class="fact-n" data-to="100" data-sfx="%">0</div><div class="fact-l">Client Satisfaction</div></div>
+        <div class="fact-card" data-reveal data-delay="320"><div class="fact-ico" style="background:rgba(6,182,212,.15)"><i class="fas fa-code" style="color:var(--cy)"></i></div><div class="fact-n" data-to="15" data-sfx="+">0</div><div class="fact-l">Technologies Mastered</div></div>
+        <div class="fact-card" data-reveal data-delay="400"><div class="fact-ico" style="background:rgba(168,85,247,.15)"><i class="fas fa-mug-hot" style="color:var(--pu)"></i></div><div class="fact-n" data-to="999" data-sfx="+">0</div><div class="fact-l">Cups of Coffee &#9749;</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec" style="background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)">
+    <div class="sec-bg-txt">SKILLS</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">What I Know</span>
+        <h2 class="sec-title">My <span class="grad">Expertise</span></h2>
+        <p class="sec-sub">Technologies and tools I use to bring ideas to life</p>
+      </div>
+      <div class="sk-grid">
+        <div class="sk-cat-card" data-reveal><div class="skc-head"><div class="skc-ico" style="background:rgba(97,218,251,.12);color:#61DAFB"><i class="fab fa-react"></i></div><h3>Frontend Development</h3></div><div class="sk-items"><span class="sk-pill">React.js</span><span class="sk-pill">Next.js</span><span class="sk-pill">HTML5</span><span class="sk-pill">CSS3</span><span class="sk-pill">JavaScript</span><span class="sk-pill">TypeScript</span><span class="sk-pill">Tailwind CSS</span><span class="sk-pill">Redux</span></div></div>
+        <div class="sk-cat-card" data-reveal data-delay="80"><div class="skc-head"><div class="skc-ico" style="background:rgba(51,153,51,.12);color:#339933"><i class="fab fa-node-js"></i></div><h3>Backend Development</h3></div><div class="sk-items"><span class="sk-pill">Node.js</span><span class="sk-pill">Express.js</span><span class="sk-pill">REST APIs</span><span class="sk-pill">JWT Auth</span><span class="sk-pill">Socket.io</span><span class="sk-pill">Middleware</span></div></div>
+        <div class="sk-cat-card" data-reveal data-delay="160"><div class="skc-head"><div class="skc-ico" style="background:rgba(71,162,72,.12);color:#47A248"><i class="fas fa-database"></i></div><h3>Database &amp; Cloud</h3></div><div class="sk-items"><span class="sk-pill">MongoDB</span><span class="sk-pill">Mongoose</span><span class="sk-pill">MySQL</span><span class="sk-pill">Firebase</span><span class="sk-pill">Cloudinary</span></div></div>
+        <div class="sk-cat-card" data-reveal data-delay="240"><div class="skc-head"><div class="skc-ico" style="background:rgba(242,78,30,.12);color:#F24E1E"><i class="fab fa-figma"></i></div><h3>UI/UX &amp; Design</h3></div><div class="sk-items"><span class="sk-pill">Figma</span><span class="sk-pill">Wireframing</span><span class="sk-pill">Prototyping</span><span class="sk-pill">Design Systems</span><span class="sk-pill">Responsive</span></div></div>
+        <div class="sk-cat-card" data-reveal data-delay="320"><div class="skc-head"><div class="skc-ico" style="background:rgba(240,80,50,.12);color:#F05032"><i class="fab fa-git-alt"></i></div><h3>Tools &amp; Workflow</h3></div><div class="sk-items"><span class="sk-pill">Git &amp; GitHub</span><span class="sk-pill">VS Code</span><span class="sk-pill">Postman</span><span class="sk-pill">npm / yarn</span><span class="sk-pill">Linux CLI</span></div></div>
+        <div class="sk-cat-card" data-reveal data-delay="400"><div class="skc-head"><div class="skc-ico" style="background:rgba(236,72,153,.12);color:var(--pk)"><i class="fas fa-star"></i></div><h3>Specialities</h3></div><div class="sk-items"><span class="sk-pill">ERP Systems</span><span class="sk-pill">POS Systems</span><span class="sk-pill">Dashboards</span><span class="sk-pill">E-Commerce</span><span class="sk-pill">Performance</span><span class="sk-pill">SEO</span></div></div>
+      </div>
+      <div class="skill-bars-wrap" data-reveal>
+        <h3 class="sb-title">Proficiency <span class="grad">Level</span></h3>
+        <div class="sbars-grid">
+          <div class="sbar"><div class="sb-top"><span>React / Next.js</span><span class="sb-pct">92%</span></div><div class="sb-track"><div class="sb-fill" data-w="92" style="background:linear-gradient(90deg,#a855f7,#ec4899)"></div></div></div>
+          <div class="sbar"><div class="sb-top"><span>Node.js / Express</span><span class="sb-pct">88%</span></div><div class="sb-track"><div class="sb-fill" data-w="88" style="background:linear-gradient(90deg,#10b981,#3b82f6)"></div></div></div>
+          <div class="sbar"><div class="sb-top"><span>HTML / CSS / Tailwind</span><span class="sb-pct">95%</span></div><div class="sb-track"><div class="sb-fill" data-w="95" style="background:linear-gradient(90deg,#06b6d4,#3b82f6)"></div></div></div>
+          <div class="sbar"><div class="sb-top"><span>MongoDB / Database</span><span class="sb-pct">85%</span></div><div class="sb-track"><div class="sb-fill" data-w="85" style="background:linear-gradient(90deg,#3b82f6,#06b6d4)"></div></div></div>
+          <div class="sbar"><div class="sb-top"><span>JavaScript / TypeScript</span><span class="sb-pct">90%</span></div><div class="sb-track"><div class="sb-fill" data-w="90" style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div></div></div>
+          <div class="sbar"><div class="sb-top"><span>UI / UX Design</span><span class="sb-pct">80%</span></div><div class="sb-track"><div class="sb-fill" data-w="80" style="background:linear-gradient(90deg,#ec4899,#a855f7)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="sec" style="background:var(--bg2)">
+    <div class="sec-bg-txt">JOURNEY</div>
+    <div class="wrap">
+      <div class="sec-hd" data-reveal>
+        <span class="sec-tag">My Journey</span>
+        <h2 class="sec-title">Experience &amp; <span class="grad">Education</span></h2>
+        <p class="sec-sub">The path that shaped me into who I am today</p>
+      </div>
+      <div class="journey-grid">
+        <div data-reveal>
+          <h3 class="col-ttl"><i class="fas fa-briefcase"></i> Work Experience</h3>
+          <div class="timeline">
+            <div class="tl-row"><div class="tl-dot"></div><div class="tl-card"><span class="tl-now">Current</span><h4>Full Stack Web Developer</h4><p>Devjix Software Solution</p><div class="tl-year">2024 – Present</div></div></div>
+            <div class="tl-row"><div class="tl-dot"></div><div class="tl-card"><h4>Web Developer</h4><p>Innovix Software Solution</p><div class="tl-year">2023 – 2024</div></div></div>
+            <div class="tl-row"><div class="tl-dot"></div><div class="tl-card"><h4>MERN Stack Developer</h4><p>Fission Monster</p><div class="tl-year">2023</div></div></div>
+          </div>
+        </div>
+        <div data-reveal data-delay="150">
+          <h3 class="col-ttl"><i class="fas fa-graduation-cap"></i> Education</h3>
+          <div class="timeline">
+            <div class="tl-row"><div class="tl-dot edu"></div><div class="tl-card"><span class="tl-now" style="color:var(--cy);background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.25)">Current</span><h4>Full Stack Web Development</h4><p>Ideaversity Institute — Arfa Tower</p><div class="tl-year" style="color:var(--cy)">2024 – Present</div></div></div>
+            <div class="tl-row"><div class="tl-dot edu"></div><div class="tl-card"><h4>ADP in Web Development</h4><p>Virtual University of Pakistan</p><div class="tl-year" style="color:var(--cy)">2023 – 2025</div></div></div>
+            <div class="tl-row"><div class="tl-dot edu"></div><div class="tl-card"><h4>ICS (Intermediate)</h4><p>Punjab Group of Colleges</p><div class="tl-year" style="color:var(--cy)">2020 – 2022</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONALITY -->
+  <section class="sec" style="background:linear-gradient(180deg,var(--bg2),var(--bg))">
+    <div class="sec-bg-txt">PERSONA</div>
+    <div class="wrap">
+      <div class="persona-grid">
+        <div data-reveal>
+          <span class="sec-tag">Beyond The Code</span>
+          <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-.02em;margin:14px 0 18px;line-height:1.2">What Drives <span class="grad">Me</span></h2>
+          <p class="af-para">I believe great software is born at the intersection of technical excellence and human empathy. I don't just write code — I solve problems, tell stories through interfaces, and build tools that genuinely make people's lives easier.</p>
+          <p class="af-para">When I'm not coding, you'll find me exploring new design trends, contributing to open source, or sipping chai while sketching out my next project idea.</p>
+          <div class="persona-values">
+            <div class="pv-item"><div class="pv-ico" style="background:rgba(168,85,247,.15);color:var(--pu)"><i class="fas fa-heart"></i></div><div><h4>Passion-Driven</h4><p>I love what I do, and it shows in every line of code.</p></div></div>
+            <div class="pv-item"><div class="pv-ico" style="background:rgba(59,130,246,.15);color:var(--bl)"><i class="fas fa-lightbulb"></i></div><div><h4>Problem Solver</h4><p>Complex challenges excite me — I thrive under pressure.</p></div></div>
+            <div class="pv-item"><div class="pv-ico" style="background:rgba(34,197,94,.15);color:var(--gr)"><i class="fas fa-users"></i></div><div><h4>Team Player</h4><p>Collaboration and open communication are my superpowers.</p></div></div>
+          </div>
+        </div>
+        <div data-reveal data-delay="150">
+          <span class="sec-tag">Interests &amp; Hobbies</span>
+          <div class="persona-bubbles" style="margin-top:22px">
+            <div class="pb"><i class="fas fa-code"></i> Coding</div><div class="pb"><i class="fas fa-palette"></i> UI Design</div>
+            <div class="pb"><i class="fas fa-book"></i> Reading</div><div class="pb"><i class="fab fa-youtube"></i> Tech YouTube</div>
+            <div class="pb"><i class="fas fa-gamepad"></i> Gaming</div><div class="pb"><i class="fas fa-mug-hot"></i> Coffee</div>
+            <div class="pb"><i class="fas fa-music"></i> Music</div><div class="pb"><i class="fas fa-moon"></i> Night Owl</div>
+            <div class="pb"><i class="fas fa-globe"></i> Open Source</div><div class="pb"><i class="fas fa-brain"></i> Problem Solving</div>
+            <div class="pb"><i class="fas fa-pen-nib"></i> Blogging</div><div class="pb"><i class="fas fa-running"></i> Fitness</div>
+          </div>
+          <div class="bio-card">
+            <h4 style="font-size:.95rem;margin-bottom:14px"><i class="fas fa-user-circle" style="color:var(--pu);margin-right:8px"></i>Quick Bio</h4>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:.82rem;color:var(--t2)">
+              <div class="bio-row"><span>Name</span><strong style="color:var(--t1)">Ahmad Mustafa</strong></div>
+              <div class="bio-row"><span>Role</span><strong style="color:var(--t1)">Full Stack MERN Dev</strong></div>
+              <div class="bio-row"><span>City</span><strong style="color:var(--t1)">Lahore, Pakistan</strong></div>
+              <div class="bio-row"><span>Status</span><strong style="color:var(--gr);display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:var(--gr);display:inline-block;animation:pulse 2s infinite"></span>Open to Work</strong></div>
+              <div class="bio-row"><span>Languages</span><strong style="color:var(--t1)">Urdu, English</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="cta-blob cta-blob1"></div>
+    <div class="cta-blob cta-blob2"></div>
+    <div class="wrap">
+      <div class="cta-content" data-reveal>
+        <span class="sec-tag">Let's Collaborate</span>
+        <h2 style="margin-top:18px">Ready to Build Something<br/><span class="grad">Amazing Together?</span></h2>
+        <p>Have a project in mind? I'd love to hear about it. Let's create something that makes an impact.</p>
+        <div class="cta-btns">
+          <a href="index.html#contact" class="btn-p">Get In Touch <i class="fas fa-paper-plane"></i></a>
+          <a href="index.html#projects" class="btn-ghost">View My Work <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:30px">
+          <a href="https://github.com/" target="_blank" class="soc-btn"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="soc-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="soc-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923144236077" target="_blank" class="soc-btn" style="color:var(--t2)"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="ft-inner">
+        <a href="index.html" class="nav-logo"><span class="nl-bracket">&lt;</span>Ahmad<span class="nl-bracket">/&gt;</span></a>
+        <p class="ft-tag">Turning Complex Logic Into Simple, Powerful Web Solutions.</p>
+        <div class="ft-links"><a href="index.html#home">Home</a><a href="about.html">About</a><a href="index.html#skills">Skills</a><a href="index.html#services">Services</a><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></div>
+        <div class="ft-soc"><a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a><a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin-in"></i></a><a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a><a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a></div>
+        <p class="ft-copy">&#169; 2026 Ahmad Mustafa &#8212; Designed &amp; Developed by <a href="http://ahmadmustafa.devjix.com/" target="_blank" class="grad">Devjix</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="btt" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <script>
+    const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+    (function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;dot.style.left=mx+'px';dot.style.top=my+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim)})();
+    document.querySelectorAll('a,button,.pv-item,.fact-card,.sk-cat-card,.tl-card,.pb').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.borderColor='rgba(168,85,247,.8)'});
+      el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(168,85,247,.5)'});
+    });
+    window.addEventListener('scroll',()=>{document.getElementById('scroll-line').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%'});
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>50));
+    document.getElementById('burger').addEventListener('click',()=>document.getElementById('navMenu').classList.toggle('open'));
+    const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('revealed'),+(e.target.dataset.delay||0));ro.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+    const bro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.w+'%';bro.unobserve(e.target)}}),{threshold:.3});
+    document.querySelectorAll('.sb-fill').forEach(b=>bro.observe(b));
+    function countUp(el,to,sfx){let n=0,s=Math.max(1,Math.ceil(to/60));const t=setInterval(()=>{n=Math.min(n+s,to);el.textContent=n+sfx;if(n>=to)clearInterval(t)},16)}
+    const fro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){countUp(e.target,+e.target.dataset.to,e.target.dataset.sfx||'');fro.unobserve(e.target)}}),{threshold:.4});
+    document.querySelectorAll('.fact-n[data-to]').forEach(n=>fro.observe(n));
+    const btt=document.getElementById('btt');
+    window.addEventListener('scroll',()=>btt.classList.toggle('show',window.scrollY>400));
+    btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
